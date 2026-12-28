@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/tv_bg_obsidian"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="48dp">
+
+    <LinearLayout
+        android:layout_width="640dp"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_lock_card"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:padding="32dp">
+
+        <ImageView
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:contentDescription="Locked Shield"
+            android:src="@drawable/ic_shield_lock" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="THIS TV IS LOCKED"
+            android:textColor="@color/tv_accent_red"
+            android:textSize="28sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:gravity="center"
+            android:text="Your EMI installment is overdue. Please pay your pending EMI and contact your retailer to unlock this television."
+            android:textColor="@color/tv_text_secondary"
+            android:textSize="16sp" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginVertical="20dp"
+            android:background="@color/tv_stroke_subtle" />
+
+        <TextView
+            android:id="@+id/tvSecureCode"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Secure Code : N/A"
+            android:textColor="@color/tv_accent_cyan"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvSerial"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Serial Number : N/A"
+            android:textColor="@color/tv_text_primary"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/tvSupportPhone"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Contact Support : N/A"
+            android:textColor="@color/tv_text_secondary"
+            android:textSize="16sp" />
+
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/tv_bg_obsidian"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:paddingHorizontal="48dp"
+    android:paddingVertical="28dp">
+
+    <LinearLayout
+        android:layout_width="540dp"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_tv_row_selector"
+        android:orientation="vertical"
+        android:padding="28dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Activate TV Device"
+            android:textColor="@color/tv_text_primary"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="20dp"
+            android:text="Enter the TV Serial Number registered in the Retailer App."
+            android:textColor="@color/tv_text_secondary"
+            android:textSize="14sp" />
+
+        <EditText
+            android:id="@+id/etSerialNumber"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:layout_marginBottom="20dp"
+            android:background="@drawable/bg_tv_input"
+            android:hint="Enter Serial Number (e.g. TV987654321)"
+            android:imeOptions="actionDone"
+            android:inputType="textCapCharacters|textNoSuggestions"
+            android:nextFocusDown="@id/btnActivate"
+            android:paddingHorizontal="16dp"
+            android:singleLine="true"
+            android:textColor="@color/tv_text_primary"
+            android:textColorHint="@color/tv_text_secondary"
+            android:textSize="16sp" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnActivate"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:background="@drawable/bg_tv_button_selector"
+            android:focusable="true"
+            android:nextFocusUp="@id/etSerialNumber"
+            android:text="ACTIVATE DEVICE"
+            android:textAllCaps="true"
+            android:textColor="@color/tv_text_on_accent"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+</LinearLayout>

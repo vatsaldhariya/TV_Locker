@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "101801178853",
+    "project_id": "tvconfiguration-cca9d",
+    "storage_bucket": "tvconfiguration-cca9d.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:101801178853:android:bf8c951be09432f9f8060c",
+        "android_client_info": {
+          "package_name": "com.tvlocker.configuration"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBFq4-qykz9ujWhgHxgEFNZthWLORliaEg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
