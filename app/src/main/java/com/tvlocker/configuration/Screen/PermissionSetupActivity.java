@@ -27,6 +27,7 @@ import com.tvlocker.configuration.Service.TvGuardAccessibilityService;
 public class PermissionSetupActivity extends AppCompatActivity {
 
     private static final int REQ_LOCATION = 101;
+    private static final int REQ_DEVICE_ADMIN = 102;
 
     private ImageView ivLocationStatus;
     private ImageView ivOverlayStatus;
@@ -158,6 +159,40 @@ public class PermissionSetupActivity extends AppCompatActivity {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
         if (requestCode == REQ_LOCATION) {
             refreshPermissionIndicators();
+        }
+    }
+
+    private boolean isDeviceAdminSupported() {
+        Intent intent = new Intent(android.app.admin.DevicePolicyManager.ACTION_ADD_DEVICE_ADMIN);
+        return intent.resolveActivity(getPackageManager()) != null;
+    }
+
+    private boolean isDeviceAdminActive() {
+        if (!isDeviceAdminSupported()) {
+            return true; // Skip gracefully on TV ROMs without Device Admin UI
+        }
+        android.app.admin.DevicePolicyManager dpm =
+                (android.app.admin.DevicePolicyManager) getSystemService(DEVICE_POLICY_SERVICE);
+        ComponentName admin = new ComponentName(this, com.tvlocker.configuration.Receiver.TvAdminReceiver.class);
+        return dpm != null && dpm.isAdminActive(admin);
+    }
+
+    private void requestDeviceAdmin() {
+        if (!isDeviceAdminSupported()) {
+            Toast.makeText(this, "Device Admin not supported on this TV", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        ComponentName admin = new ComponentName(this, com.tvlocker.configuration.Receiver.TvAdminReceiver.class);
+        Intent intent = new Intent(android.app.admin.DevicePolicyManager.ACTION_ADD_DEVICE_ADMIN);
+        intent.putExtra(android.app.admin.DevicePolicyManager.EXTRA_DEVICE_ADMIN, admin);
+        intent.putExtra(
+                android.app.admin.DevicePolicyManager.EXTRA_ADD_EXPLANATION,
+                "Required to prevent unauthorized uninstallation during the EMI period."
+        );
+        try {
+            startActivityForResult(intent, REQ_DEVICE_ADMIN);
+        } catch (Exception e) {
+            Toast.makeText(this, "Unable to open Device Admin settings", Toast.LENGTH_SHORT).show();
         }
     }
 }

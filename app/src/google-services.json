@@ -1,26 +1,74 @@
 {
   "project_info": {
-    "project_number": "101801178853",
-    "project_id": "tvconfiguration-cca9d",
-    "storage_bucket": "tvconfiguration-cca9d.firebasestorage.app"
+    "project_number": "73961959125",
+    "firebase_url": "https://gotilo-fa97d-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "gotilo-fa97d",
+    "storage_bucket": "gotilo-fa97d.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:101801178853:android:bf8c951be09432f9f8060c",
+        "mobilesdk_app_id": "1:73961959125:android:565fb0c60e03b814d87c5c",
         "android_client_info": {
-          "package_name": "com.tvlocker.configuration"
+          "package_name": "com.gotilo.simtool"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "73961959125-hod95llpb1bs1ms9qe8hpj26k88aode0.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.gotilo.simtool",
+            "certificate_hash": "1873a01ac74c190b965a6525ff27ca0c0bbd6dc4"
+          }
+        },
+        {
+          "client_id": "73961959125-di3q66tjrbqpb1snp4ldkht4s3afk5nt.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
-          "current_key": "AIzaSyBFq4-qykz9ujWhgHxgEFNZthWLORliaEg"
+          "current_key": "AIzaSyC1Us46eqUTKkv9509crveO9GQdfeckQlM"
         }
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "73961959125-di3q66tjrbqpb1snp4ldkht4s3afk5nt.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:73961959125:android:d9ff7d17baab7cced87c5c",
+        "android_client_info": {
+          "package_name": "com.tvlocker.configuration"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "73961959125-di3q66tjrbqpb1snp4ldkht4s3afk5nt.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC1Us46eqUTKkv9509crveO9GQdfeckQlM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "73961959125-di3q66tjrbqpb1snp4ldkht4s3afk5nt.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }
