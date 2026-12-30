@@ -1,23 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:state_enabled="false">
-        <shape android:shape="rectangle">
-            <solid android:color="@color/tv_btn_disabled" />
-            <stroke android:width="1dp" android:color="@color/tv_stroke_subtle" />
-            <corners android:radius="12dp" />
+        <shape>
+            <solid android:color="#27272E" />
+            <corners android:radius="14dp" />
+            <stroke
+                android:width="1dp"
+                android:color="#3A3A44" />
         </shape>
     </item>
     <item android:state_focused="true">
-        <shape android:shape="rectangle">
-            <solid android:color="@color/tv_accent_cyan" />
-            <stroke android:width="3dp" android:color="@color/tv_text_primary" />
-            <corners android:radius="12dp" />
+        <shape>
+            <gradient
+                android:angle="0"
+                android:startColor="@color/tv_accent_ember"
+                android:endColor="@color/tv_accent_amber" />
+            <corners android:radius="14dp" />
+            <stroke
+                android:width="2.5dp"
+                android:color="#FFFFFF" />
         </shape>
     </item>
     <item>
-        <shape android:shape="rectangle">
-            <solid android:color="@color/tv_accent_cyan" />
-            <corners android:radius="12dp" />
+        <shape>
+            <gradient
+                android:angle="0"
+                android:startColor="#EA580C"
+                android:endColor="@color/tv_accent_ember" />
+            <corners android:radius="14dp" />
         </shape>
     </item>
 </selector>

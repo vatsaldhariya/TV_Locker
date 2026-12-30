@@ -2,64 +2,151 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/tv_bg_obsidian"
-    android:gravity="center"
-    android:orientation="vertical"
+    android:background="@drawable/bg_tv_ambient"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
     android:paddingHorizontal="48dp"
-    android:paddingVertical="28dp">
+    android:paddingVertical="32dp">
 
+    <!-- LEFT PANEL: Brand Context & Quick Steps -->
     <LinearLayout
-        android:layout_width="540dp"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:background="@drawable/bg_tv_row_selector"
-        android:orientation="vertical"
-        android:padding="28dp">
+        android:layout_marginEnd="36dp"
+        android:layout_weight="0.44"
+        android:orientation="vertical">
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Activate TV Device"
-            android:textColor="@color/tv_text_primary"
-            android:textSize="24sp"
+            android:background="@drawable/bg_tv_pill_ember"
+            android:letterSpacing="0.12"
+            android:paddingHorizontal="14dp"
+            android:paddingVertical="5dp"
+            android:text="STEP 02 • DEVICE BINDING"
+            android:textColor="@color/tv_accent_ember"
+            android:textSize="11sp"
             android:textStyle="bold" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:layout_marginBottom="20dp"
-            android:text="Enter the TV Serial Number registered in the Retailer App."
+            android:layout_marginTop="16dp"
+            android:text="Activate Your\nSmart TV"
+            android:textColor="@color/tv_text_primary"
+            android:textSize="32sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:lineSpacingExtra="3dp"
+            android:text="Link this television to your retailer EMI plan using the registered serial number."
             android:textColor="@color/tv_text_secondary"
-            android:textSize="14sp" />
+            android:textSize="14.5sp" />
 
-        <EditText
-            android:id="@+id/etSerialNumber"
+        <!-- Guide Strip -->
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="54dp"
-            android:layout_marginBottom="20dp"
-            android:background="@drawable/bg_tv_input"
-            android:hint="Enter Serial Number (e.g. TV987654321)"
-            android:imeOptions="actionDone"
-            android:inputType="textCapCharacters|textNoSuggestions"
-            android:nextFocusDown="@id/btnActivate"
-            android:paddingHorizontal="16dp"
-            android:singleLine="true"
-            android:textColor="@color/tv_text_primary"
-            android:textColorHint="@color/tv_text_secondary"
-            android:textSize="16sp" />
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:background="@drawable/bg_tv_info_tile"
+            android:orientation="vertical"
+            android:padding="16dp">
 
-        <androidx.appcompat.widget.AppCompatButton
-            android:id="@+id/btnActivate"
-            android:layout_width="match_parent"
-            android:layout_height="52dp"
-            android:background="@drawable/bg_tv_button_selector"
-            android:focusable="true"
-            android:nextFocusUp="@id/etSerialNumber"
-            android:text="ACTIVATE DEVICE"
-            android:textAllCaps="true"
-            android:textColor="@color/tv_text_on_accent"
-            android:textSize="16sp"
-            android:textStyle="bold" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:letterSpacing="0.08"
+                android:text="HOW TO ACTIVATE"
+                android:textColor="@color/tv_accent_amber"
+                android:textSize="10.5sp"
+                android:textStyle="bold" />
 
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:lineSpacingExtra="4dp"
+                android:text="1. Register this TV in the Retailer App first.\n2. Enter the exact Serial Number on the right.\n3. Ensure Wi-Fi or Ethernet is connected."
+                android:textColor="@color/tv_text_secondary"
+                android:textSize="12.5sp" />
+        </LinearLayout>
     </LinearLayout>
+
+    <!-- RIGHT PANEL: Activation Form Console -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="0.56"
+        android:background="@drawable/bg_tv_panel"
+        android:clipToOutline="true"
+        android:elevation="8dp"
+        android:orientation="vertical">
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="4dp"
+            android:background="@drawable/bg_tv_accent_bar" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="32dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:letterSpacing="0.1"
+                android:text="TV SERIAL NUMBER"
+                android:textColor="@color/tv_text_secondary"
+                android:textSize="11.5sp"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/etSerialNumber"
+                android:layout_width="match_parent"
+                android:layout_height="58dp"
+                android:layout_marginTop="10dp"
+                android:layout_marginBottom="10dp"
+                android:background="@drawable/bg_tv_input"
+                android:fontFamily="monospace"
+                android:hint="e.g. TV987654321"
+                android:imeOptions="actionDone"
+                android:inputType="textCapCharacters|textNoSuggestions"
+                android:letterSpacing="0.06"
+                android:nextFocusDown="@id/btnActivate"
+                android:paddingHorizontal="18dp"
+                android:singleLine="true"
+                android:textColor="@color/tv_text_primary"
+                android:textColorHint="@color/tv_text_muted"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="24dp"
+                android:text="Press OK on your TV remote to open the on-screen keyboard."
+                android:textColor="@color/tv_text_muted"
+                android:textSize="12sp" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnActivate"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:background="@drawable/bg_tv_button_selector"
+                android:focusable="true"
+                android:letterSpacing="0.08"
+                android:nextFocusUp="@id/etSerialNumber"
+                android:text="ACTIVATE DEVICE"
+                android:textAllCaps="true"
+                android:textColor="@color/tv_text_on_accent"
+                android:textSize="15.5sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+
 </LinearLayout>
