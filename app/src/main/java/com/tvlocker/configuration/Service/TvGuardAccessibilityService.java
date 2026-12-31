@@ -119,7 +119,7 @@ public class TvGuardAccessibilityService extends AccessibilityService {
 
         String screenText = sb.toString().toLowerCase(Locale.ROOT);
 
-        // 3. Block PackageInstaller uninstall dialog for Configuration
+        // 3. Block PackageInstaller uninstall dialog for com.tvlocker.configuration.Configuration
         if (INSTALLER_PACKAGES.contains(pkg)) {
             if (screenText.contains("uninstall") && screenText.contains("configuration")) {
                 blockCurrentScreen("Uninstall Dialog");

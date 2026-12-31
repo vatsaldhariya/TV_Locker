@@ -18,9 +18,6 @@ public interface ApiService {
     @POST(AppConstants.ENDPOINT_ACTIVATE)
     Call<ActivateResponse> activateDevice(@Body ActivateRequest request);
 
-    @GET(AppConstants.ENDPOINT_STATUS)
-    Call<StatusResponse> getDeviceStatus(@Query("serial_number") String serialNumber);
-
     @POST(AppConstants.ENDPOINT_UPDATE_TOKEN)
     Call<BaseResponse> updateFcmToken(@Body TokenUpdateRequest request);
 }

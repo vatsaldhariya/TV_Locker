@@ -9,6 +9,12 @@
     <uses-feature
         android:name="android.software.leanback"
         android:required="false" />
+    <uses-feature
+        android:name="android.hardware.location"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.location.gps"
+        android:required="false" />
 
     <!-- Required Permissions -->
     <uses-permission android:name="android.permission.INTERNET" />
@@ -20,6 +26,7 @@
     <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
 
     <application
+        android:name=".Configuration"
         android:allowBackup="false"
         android:banner="@drawable/tv_banner"
         android:icon="@mipmap/ic_launcher"
@@ -29,26 +36,24 @@
         android:theme="@style/Theme.Configuration"
         tools:replace="android:allowBackup">
 
-        <!-- Entry Setup Screen (Launched via LauncherAlias below) -->
+        <!-- Entry Setup Screen (Direct launcher with separate AOSP & Android TV filters) -->
         <activity
             android:name=".Screen.PermissionSetupActivity"
             android:exported="true"
             android:screenOrientation="landscape"
             android:theme="@style/Theme.Configuration"
-            android:windowSoftInputMode="adjustResize" />
+            android:windowSoftInputMode="adjustResize">
 
-        <!-- Alias used to hide/restore app icon on TV Home after activation -->
-        <activity-alias
-            android:name=".LauncherAlias"
-            android:enabled="true"
-            android:exported="true"
-            android:targetActivity=".Screen.PermissionSetupActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
             </intent-filter>
-        </activity-alias>
+        </activity>
 
         <!-- Serial Number Activation Screen -->
         <activity

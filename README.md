@@ -1,6 +1,6 @@
 # TV_Locker
 
-An Android TV EMI enforcement and remote device-locking client application (**Configuration**) built with **Java**, **XML**, and **Firebase Cloud Messaging (FCM)**. Designed for consumer Android TVs and Google TV devices, it pairs with a retailer portal/backend to enforce remote lock, unlock, and release workflows using Accessibility Services, system overlays, and boot persistence.
+An Android TV EMI enforcement and remote device-locking client application (**com.tvlocker.configuration.Configuration**) built with **Java**, **XML**, and **Firebase Cloud Messaging (FCM)**. Designed for consumer Android TVs and Google TV devices, it pairs with a retailer portal/backend to enforce remote lock, unlock, and release workflows using Accessibility Services, system overlays, and boot persistence.
 
 ---
 
