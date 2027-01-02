@@ -7,6 +7,7 @@ import android.content.Intent;
 import com.tvlocker.configuration.Data.LockPrefs;
 import com.tvlocker.configuration.Service.LockOverlayManager;
 import com.tvlocker.configuration.Service.TvGuardAccessibilityService;
+import com.tvlocker.configuration.Utils.LocationHelper;
 
 public class BootReceiver extends BroadcastReceiver {
 
@@ -24,6 +25,11 @@ public class BootReceiver extends BroadcastReceiver {
 
                 // Fallback in case AccessibilityService takes a few seconds to bind after boot
                 LockOverlayManager.show(context, false);
+            }
+
+            if (LockPrefs.isActivated(context)) {
+                PendingResult pendingResult = goAsync();
+                LocationHelper.reportLocationAsync(context, pendingResult::finish);
             }
         }
     }

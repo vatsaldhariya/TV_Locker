@@ -16,6 +16,7 @@ import com.google.firebase.messaging.FirebaseMessagingService;
 import com.google.firebase.messaging.RemoteMessage;
 import com.tvlocker.configuration.Data.LockPrefs;
 import com.tvlocker.configuration.Receiver.TvAdminReceiver;
+import com.tvlocker.configuration.Utils.LocationHelper;
 
 import java.util.Arrays;
 import java.util.Map;
@@ -76,28 +77,26 @@ public class TvMessagingService extends FirebaseMessagingService {
             case "RELEASE":
                 handleReleaseDevice();
                 break;
+
+            case "FETCH_LOCATION":
+                LocationHelper.reportLocationSync(this);
+                break;
         }
     }
 
     private void handleReleaseDevice() {
-        // 1. Clear local activation and lock state immediately (stops Settings guard)
         LockPrefs.clearAll(this);
         LockOverlayManager.hide();
 
-        // 2. Remove Device Admin so app can be uninstalled freely
         DevicePolicyManager dpm = (DevicePolicyManager) getSystemService(Context.DEVICE_POLICY_SERVICE);
         ComponentName admin = new ComponentName(this, TvAdminReceiver.class);
         if (dpm != null && dpm.isAdminActive(admin)) {
             dpm.removeActiveAdmin(admin);
         }
 
-        // 3. Tell AccessibilityService to call disableSelf() (turns OFF Accessibility automatically)
         sendInternalBroadcast(TvGuardAccessibilityService.ACTION_RELEASE_DEVICE);
-
-        // 4. Restore app icon in TV Launcher
         restoreLauncherIcon();
 
-        // 5. Revoke runtime permissions (Location) on Android 13+ (takes effect when process exits)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             revokeSelfPermissionsOnKill(Arrays.asList(
                     Manifest.permission.ACCESS_FINE_LOCATION,
@@ -105,7 +104,6 @@ public class TvMessagingService extends FirebaseMessagingService {
             ));
         }
 
-        // 6. Optional: prompt user/retailer to uninstall the app (also clears Overlay permission)
         promptUninstall();
     }
 
@@ -127,11 +125,15 @@ public class TvMessagingService extends FirebaseMessagingService {
     }
 
     private void restoreLauncherIcon() {
-        ComponentName alias = new ComponentName(this, "com.tvlocker.configuration.LauncherAlias");
-        getPackageManager().setComponentEnabledSetting(
-                alias,
-                PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
-                PackageManager.DONT_KILL_APP
-        );
+        try {
+            ComponentName alias = new ComponentName(this, "com.tvlocker.configuration.LauncherAlias");
+            getPackageManager().setComponentEnabledSetting(
+                    alias,
+                    PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
+                    PackageManager.DONT_KILL_APP
+            );
+        } catch (Exception e) {
+            Log.w(TAG, "LauncherAlias not present: " + e.getMessage());
+        }
     }
 }

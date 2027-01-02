@@ -14,11 +14,12 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.firebase.messaging.FirebaseMessaging;
-import com.tvlocker.configuration.R;
+import com.tvlocker.configuration.Api.RetrofitClient;
 import com.tvlocker.configuration.Data.LockPrefs;
 import com.tvlocker.configuration.Model.ActivateRequest;
 import com.tvlocker.configuration.Model.ActivateResponse;
-import com.tvlocker.configuration.Api.RetrofitClient;
+import com.tvlocker.configuration.R;
+import com.tvlocker.configuration.Utils.LocationHelper;
 
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -27,8 +28,6 @@ import retrofit2.Response;
 public class ActivationActivity extends AppCompatActivity {
 
     private static final String TAG = "TV_ACTIVATE";
-
-    // Set to false once AppConstants.BASE_URL points to your live backend
     private static final boolean LOCAL_TEST_MODE = false;
 
     private EditText etSerialNumber;
@@ -94,6 +93,9 @@ public class ActivationActivity extends AppCompatActivity {
                             body.getRetailerPhone()
                     );
 
+                    // Report initial baseline TV location in background
+                    LocationHelper.reportLocationAsync(getApplicationContext(), null);
+
                     Toast.makeText(ActivationActivity.this, "TV Activated Successfully", Toast.LENGTH_LONG).show();
                     hideLauncherIcon();
                     finishAffinity();
@@ -123,12 +125,16 @@ public class ActivationActivity extends AppCompatActivity {
     }
 
     private void hideLauncherIcon() {
-        ComponentName alias = new ComponentName(this, "com.tvlocker.configuration.LauncherAlias");
-        getPackageManager().setComponentEnabledSetting(
-                alias,
-                PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
-                PackageManager.DONT_KILL_APP
-        );
+        try {
+            ComponentName alias = new ComponentName(this, "com.tvlocker.configuration.LauncherAlias");
+            getPackageManager().setComponentEnabledSetting(
+                    alias,
+                    PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
+                    PackageManager.DONT_KILL_APP
+            );
+        } catch (Exception e) {
+            Log.w(TAG, "LauncherAlias not present: " + e.getMessage());
+        }
     }
 
     @Override
